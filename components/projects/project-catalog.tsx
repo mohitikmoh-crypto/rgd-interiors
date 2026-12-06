@@ -1,7 +1,8 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { type Project, type ProjectCategory, projectCategories } from '@/lib/cms'
+import type { Project } from '@/lib/cms'
+import { type ProjectCategory, projectCategories } from '@/lib/project-categories'
 import { cn } from '@/lib/utils'
 import { ProjectCard } from './project-card'
 

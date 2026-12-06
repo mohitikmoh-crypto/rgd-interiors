@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { type Project, projectCategories } from '@/lib/cms'
+import type { Project } from '@/lib/cms'
+import { projectCategories } from '@/lib/project-categories'
 
 export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
   const { data, slug, title } = project

@@ -3,16 +3,7 @@ import config from '@/v0-cms.config'
 
 export const cms = createCms({ config })
 
-export type ProjectCategory = 'residential' | 'commercial' | 'audit'
-
-export const projectCategories: Record<
-  ProjectCategory,
-  { label: string; serviceSlug: string }
-> = {
-  residential: { label: 'Жилые', serviceSlug: 'zhilye' },
-  commercial: { label: 'Коммерческие', serviceSlug: 'kommercheskie' },
-  audit: { label: 'Аудит', serviceSlug: 'audit' },
-}
+export { projectCategories, type ProjectCategory } from './project-categories'
 
 export async function getServices() {
   const services = await cms.getEntries('services')

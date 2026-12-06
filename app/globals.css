@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-onest), 'Onest Fallback', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono Fallback', ui-monospace, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: light;
+  /* concrete / graphite / gate red */
+  --background: oklch(0.962 0.003 250);
+  --foreground: oklch(0.21 0.008 260);
+  --card: oklch(0.985 0.002 250);
+  --card-foreground: oklch(0.21 0.008 260);
+  --popover: oklch(0.985 0.002 250);
+  --popover-foreground: oklch(0.21 0.008 260);
+  --primary: oklch(0.46 0.16 25);
+  --primary-foreground: oklch(0.985 0.002 250);
+  --secondary: oklch(0.915 0.004 250);
+  --secondary-foreground: oklch(0.21 0.008 260);
+  --muted: oklch(0.915 0.004 250);
+  --muted-foreground: oklch(0.46 0.01 260);
+  --accent: oklch(0.915 0.004 250);
+  --accent-foreground: oklch(0.21 0.008 260);
+  --destructive: oklch(0.5 0.19 27);
+  --border: oklch(0.84 0.005 250);
+  --input: oklch(0.8 0.006 250);
+  --ring: oklch(0.46 0.16 25);
+  --ink: oklch(0.21 0.008 260);
+  --ink-foreground: oklch(0.93 0.004 250);
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gate-open {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@utility animate-gate {
+  animation: gate-open 1.4s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.rgd-prose {
+  @apply text-base leading-relaxed text-foreground/85;
+}
+.rgd-prose h2 {
+  @apply mt-12 mb-4 text-2xl font-medium tracking-tight text-foreground text-balance;
+}
+.rgd-prose h2:first-child {
+  @apply mt-0;
+}
+.rgd-prose h3 {
+  @apply mt-8 mb-3 text-lg font-medium text-foreground;
+}
+.rgd-prose p {
+  @apply mb-4 text-pretty;
+}
+.rgd-prose ul {
+  @apply mb-4 list-disc pl-5;
+}
+.rgd-prose a {
+  @apply text-primary underline underline-offset-4;
+}

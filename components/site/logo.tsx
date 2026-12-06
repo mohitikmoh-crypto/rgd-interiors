@@ -1,10 +1,17 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { RGD_MARK_PATH } from './rgd-mark-path'
 
-export function GateMark({ className }: { className?: string }) {
+export function RgdMark({ className, title }: { className?: string; title?: string }) {
   return (
-    <svg viewBox="0 0 24 28" aria-hidden="true" className={cn('h-7 w-6', className)}>
-      <path d="M2 28V2h20v26h-5V7H7v21H2Z" fill="currentColor" />
+    <svg
+      viewBox="15 11 998 181"
+      role={title ? 'img' : undefined}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+      className={cn('h-6 w-auto', className)}
+    >
+      <path d={RGD_MARK_PATH} fill="currentColor" fillRule="evenodd" />
     </svg>
   )
 }
@@ -16,12 +23,11 @@ export function Logo({ className }: { className?: string }) {
       className={cn('group inline-flex items-center gap-3', className)}
       aria-label="Red Gates Design — на главную"
     >
-      <GateMark className="text-primary transition-transform duration-500 group-hover:scale-y-110" />
-      <span className="flex flex-col leading-none">
-        <span className="text-[15px] font-semibold tracking-tight">Red Gates Design</span>
-        <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-          Interiors · RGD
-        </span>
+      <RgdMark className="h-6 text-foreground transition-colors duration-300 group-hover:text-primary" />
+      <span className="hidden border-l border-border pl-3 font-mono text-[10px] uppercase leading-tight tracking-[0.24em] text-muted-foreground sm:block">
+        Red Gates
+        <br />
+        Design
       </span>
     </Link>
   )

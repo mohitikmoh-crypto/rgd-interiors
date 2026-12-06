@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { SiteInfo } from '@/lib/cms'
 import { navigation, siteConfig } from '@/lib/site'
-import { GateMark } from './logo'
+import { RgdMark } from './logo'
 
 export function SiteFooter({
   site,
@@ -17,7 +17,7 @@ export function SiteFooter({
       <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-10 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="flex flex-col gap-6 md:col-span-5">
-            <GateMark className="h-12 w-10 text-primary" />
+            <RgdMark className="h-10 text-primary" title="RGD" />
             <p className="max-w-sm text-2xl leading-snug tracking-tight text-balance">
               {siteConfig.tagline}.
             </p>

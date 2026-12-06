@@ -1,6 +1,5 @@
 import type { SiteInfo } from '@/lib/cms'
 import { LeadForm } from '@/components/lead-form'
-import { GateMark } from '@/components/site/logo'
 import { Container, Eyebrow } from '@/components/site/section-heading'
 
 export function ContactSection({
@@ -86,7 +85,7 @@ export function ContactSection({
         </div>
 
         <div className="relative lg:col-span-6 lg:col-start-7">
-          <GateMark className="absolute -top-2 right-0 hidden h-10 w-8 text-primary lg:block" />
+
           <LeadForm defaultService={defaultService} />
         </div>
       </Container>
